@@ -82,6 +82,15 @@ public class BEnvironment {
         return new File(getSystemDir(), "host-apps.conf");
     }
 
+    /**
+     * 机型伪装配置（每行：包名 用户ID|* 预置机型key，# 开头为注释）。
+     * 由宿主长按菜单「机型伪装」写入，分身进程绑定时 DeviceSpoof 读取。
+     */
+    public static File getDeviceSpoofConf() {
+        return new File(getSystemDir(), "device-spoof.conf");
+    }
+    
+
     public static File getHotfixDir() {
         return new File(sVirtualRoot, "hotfix");
     }
