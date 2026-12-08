@@ -120,8 +120,27 @@ public class DeviceSpoof {
         PRESETS.add(new Profile("samsungs23", "三星 Galaxy S23",
                 "samsung", "samsung", "SM-S9110", "dm1q", "dm1qzhx", "kalama", "qcom",
                 "samsung/dm1qzhx/dm1q:13/TP1A.220624.014/S9110ZCU1AWD3:user/release-keys",
+                                
                 "TP1A.220624.014.S9110ZCU1AWD3", "TP1A.220624.014", "21DKGB17", "S9110ZCU1AWD3"));
+        PRESETS.add(new Profile("samsungs24ultra", "三星 Galaxy S24 Ultra",
+                                        "samsung", "samsung", "SM-S9280", "e3q", "e3qzhx", "pineapple", "qcom",
+                                        "samsung/e3qzhx/e3q:14/UP1A.231005.007/S9280ZCU1AWM9:user/release-keys",
+                                        "UP1A.231005.007.S9280ZCU1AWM9", "UP1A.231005.007", "21DKGB17", "S9280ZCU1AWM9"));
+        PRESETS.add(new Profile("samsungs24", "三星 Galaxy S24",
+                                        "samsung", "samsung", "SM-S9210", "e1q", "e1qzhx", "pineapple", "qcom",
+                                        "samsung/e1qzhx/e1q:14/UP1A.231005.007/S9210ZCU1AWM9:user/release-keys",
+                                        "UP1A.231005.007.S9210ZCU1AWM9", "UP1A.231005.007", "21DKGB17", "S9210ZCU1AWM9"));
+        PRESETS.add(new Profile("pixel8pro", "谷歌 Pixel 8 Pro",
+                                        "google", "Google", "Pixel 8 Pro", "husky", "husky", "zuma", "zuma",
+                                        "google/husky/husky:14/UD1A.230803.041/10808477:user/release-keys",
+                                        "UD1A.230803.041", "UD1A.230803.041", "abfarm-release-2004-0033", "ripcurrent-1.0-9894666"));
+        PRESETS.add(new Profile("pixel9pro", "谷歌 Pixel 9 Pro",
+                                        "google", "Google", "Pixel 9 Pro", "caiman", "caiman", "zumapro", "zumapro",
+                                        "google/caiman/caiman:15/AP3A.241005.015/12424118:user/release-keys",
+                                        "AP3A.241005.015", "AP3A.241005.015", "abfarm-release-2004-0071", "caiman-1.0-12013246"));
+        
         PRESETS.add(new Profile("huaweimate50", "华为 Mate 50",
+                                
                 "HUAWEI", "HUAWEI", "CET-AL00", "HWCET", "CET-AL00", "taro", "qcom",
                 "HUAWEI/CET-AL00/HWCET:12/HUAWEICET-AL00/104.2.0.168C00:user/release-keys",
                 "CET-AL00 4.2.0.168(C00E160R3P4)", "HUAWEICET-AL00", "ecs-10-26-11-121-066162036047-0596855392", "unknown"));
