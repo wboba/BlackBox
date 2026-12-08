@@ -80,6 +80,7 @@ import top.niunaijun.blackbox.fake.frameworks.BXposedManager;
 import top.niunaijun.blackbox.fake.hook.HookManager;
 import top.niunaijun.blackbox.fake.service.HCallbackProxy;
 import top.niunaijun.blackbox.hotfix.HotfixManager;
+import top.niunaijun.blackbox.spoof.DeviceSpoof;
 import top.niunaijun.blackbox.xposed.LibXposedLoader;
 import top.niunaijun.blackbox.utils.NativeUtils;
 import top.niunaijun.blackbox.utils.Reflector;
@@ -401,6 +402,8 @@ public class BActivityThread extends IBActivityThread.Stub {
             if (packageContext != null) {
                 HotfixManager.inject(packageContext.getClassLoader(), packageName, BActivityThread.getUserId());
             }
+            // 机型伪装：业务类加载前改写本进程的设备标识（未配置则保持真实机型）
+            DeviceSpoof.apply(packageName, BActivityThread.getUserId());
             application = BRLoadedApk.get(loadedApk).makeApplication(false, null);
             mInitialApplication = application;
             BRActivityThread.get(BlackBoxCore.mainThread())._set_mInitialApplication(mInitialApplication);
