@@ -41,6 +41,7 @@
     <string name="app_remove">Uninstall App</string>
     <string name="app_shortcut">Create Shortcut</string>
     <string name="app_hotfix">Hot-Fix Config</string>
+    <string name="app_spoof">Device Spoof</string>
     <string name="hotfix_dialog_title">Hot-Fix Patch</string>
     <string name="hotfix_dialog_hint_none">No patch configured. Pick a .dex/.apk/.jar patch file; its classes will be injected in front of the original dex on next app start.</string>
     <string name="hotfix_dialog_hint_exist">Patch: %1$s (%2$s, updated %3$s). Its classes will be injected in front of the original dex on every app start.</string>
