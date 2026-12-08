@@ -8,6 +8,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
@@ -18,6 +19,7 @@ import cbfg.rvadapter.RVAdapter
 import com.afollestad.materialdialogs.MaterialDialog
 import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.core.env.BEnvironment
+import top.niunaijun.blackbox.spoof.DeviceSpoof
 import top.niunaijun.blackboxa.R
 import top.niunaijun.blackboxa.bean.AppInfo
 import top.niunaijun.blackboxa.databinding.FragmentAppsBinding
@@ -203,6 +205,9 @@ class AppsFragment : Fragment() {
                         R.id.app_hotfix -> {
                             showHotfixDialog(data)
                         }
+                        R.id.app_spoof -> {
+                            showSpoofDialog(data)
+                        }
 
                         R.id.app_shortcut -> {
                             ShortcutUtil.createShortcut(requireContext(), userID, data)
@@ -336,6 +341,42 @@ class AppsFragment : Fragment() {
         } catch (e: Exception) {
             toast(R.string.hotfix_pick_fail)
         }
+    }
+
+    /**
+     * 机型伪装：为分身选择预置机型，停止后重新打开分身生效
+     * @param info AppInfo
+     */
+    private fun showSpoofDialog(info: AppInfo) {
+        val presets = DeviceSpoof.PRESETS
+        val labels = ArrayList<String>()
+        labels.add("关闭（真实机型）")
+        for (p in presets) {
+            labels.add(p.label)
+        }
+        val current = DeviceSpoof.getProfileKey(info.packageName, userID)
+        var checked = 0
+        if (current != null) {
+            for (i in presets.indices) {
+                if (presets[i].key == current) {
+                    checked = i + 1
+                    break
+                }
+            }
+        }
+        AlertDialog.Builder(requireContext())
+            .setTitle("机型伪装")
+            .setSingleChoiceItems(labels.toTypedArray(), checked) { dialog, which ->
+                val key = if (which == 0) null else presets[which - 1].key
+                DeviceSpoof.setProfile(info.packageName, userID, key)
+                requireContext().toast(
+                    if (key == null) "已关闭机型伪装，重新打开分身生效"
+                    else "已设为 ${presets[which - 1].label}，重新打开分身生效"
+                )
+                dialog.dismiss()
+            }
+            .setNegativeButton("取消", null)
+            .show()
     }
 
 
